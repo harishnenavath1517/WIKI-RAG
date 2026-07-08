@@ -1,0 +1,24 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    llm_provider: str = "anthropic"
+    llm_api_key: str
+    llm_model: str = "claude-3-5-sonnet-latest"
+    embedding_model: str = "text-embedding-3-small"
+    vector_db_url: str = ""
+    log_level: str = "INFO"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
